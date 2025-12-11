@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare - Your Digital Plant Assistant</title>
+    <link rel="stylesheet" href="../Plant Care/assets/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <section id="auth-section" class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>🌿 PlantCare</h1>
+            <p id="auth-subtitle">Üdv újra! Kérlek, jelentkezz be.</p>
+        </div>
+
+        <form id="login-form" class="auth-form active">
+            <div class="form-group">
+                <label for="login-username">Felhasználónév</label>
+                <input type="text" id="login-username" required placeholder="Írd be a felhasználóneved">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Jelszó</label>
+                <input type="password" id="login-password" required placeholder="Írd be a jelszavad">
+            </div>
+            <button type="submit" class="btn-primary full-width">Bejelentkezés</button>
+            <p class="auth-switch">
+                Nincs még fiókod? <a href="#" id="show-register">Regisztráció</a>
+            </p>
+        </form>
+
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="reg-username">Válassz felhasználónevet</label>
+                <input type="text" id="reg-username" required placeholder="Hozz létre egy felhasználónevet">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Válassz jelszót</label>
+                <input type="password" id="reg-password" required placeholder="Hozz létre egy jelszót">
+            </div>
+            <div class="form-group">
+                <label for="reg-password-confirm">Jelszó megerősítése</label>
+                <input type="password" id="reg-password-confirm" required placeholder="Jelszó megerősítése">
+            </div>
+            <button type="submit" class="btn-action full-width">Fiók létrehozása</button>
+            <p class="auth-switch">
+                Van már fiókod? <a href="#" id="show-login">Bejelentkezés</a>
+            </p>
+        </form>
+        <div id="auth-error" class="text-danger" style="display:none; text-align:center; margin-top:10px;"></div>
+    </div>
+</section>
+
+    <div id="app-container" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <h1 id="app-title">🌿 PlantCare</h1>
+                    <div class="header-controls">
+                        <span id="user-greeting" style="color: white; font-weight: 500;"></span>
+                        <div class="language-switcher">
+                            <button id="lang-en" class="lang-btn active">EN</button>
+                            <button id="lang-hu" class="lang-btn">HU</button>
+                        </div>
+                        <button id="theme-toggle" class="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="logout-btn" class="btn-secondary" style="padding: 8px 16px; border-radius: 20px; font-size: 14px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#dashboard" class="nav-link active" data-i18n="nav.dashboard">Dashboard</a></li>
+                        <li><a href="#plants" class="nav-link" data-i18n="nav.plants">My Plants</a></li>
+                        <li><a href="#add-plant" class="nav-link" data-i18n="nav.addPlant">Add Plant</a></li>
+                        <li><a href="#reminders" class="nav-link" data-i18n="nav.reminders">Reminders</a></li>
+                        <li><a href="#settings" class="nav-link" data-i18n="nav.settings">Settings</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <section id="dashboard" class="section active">
+                <h2 data-i18n="dashboard.title">Plant Care Dashboard</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3 id="total-plants">0</h3>
+                        <p data-i18n="dashboard.totalPlants">Total Plants</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="plants-need-water">0</h3>
+                        <p data-i18n="dashboard.needsWater">Need Watering</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="plants-need-fertilizer">0</h3>
+                        <p data-i18n="dashboard.needsFertilizer">Need Fertilizing</p>
+                    </div>
+                </div>
+                
+                <div class="upcoming-tasks">
+                    <h3 data-i18n="dashboard.upcomingTasks">Upcoming Care Tasks</h3>
+                    <div id="upcoming-list" class="task-list">
+                        </div>
+                </div>
+            </section>
+
+            <section id="plants" class="section">
+                <div class="section-header">
+                    <h2 data-i18n="plants.title">My Plants</h2>
+                    <div class="search-filter">
+                        <input type="text" id="search-plants" placeholder="Search plants..." data-i18n-placeholder="plants.searchPlaceholder">
+                        <select id="filter-status">
+                            <option value="all" data-i18n="plants.filterAll">All Plants</option>
+                            <option value="needs-water" data-i18n="plants.filterNeedsWater">Needs Watering</option>
+                            <option value="healthy" data-i18n="plants.filterHealthy">Healthy</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="plants-list" class="plants-grid">
+                    </div>
+            </section>
+
+            <section id="add-plant" class="section">
+                <h2 data-i18n="addPlant.title">Add New Plant</h2>
+                <form id="plant-form" class="plant-form">
+                    <div class="form-group">
+                        <label for="plant-name" data-i18n="addPlant.name">Plant Name</label>
+                        <input type="text" id="plant-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plant-type" data-i18n="addPlant.type">Plant Type</label>
+                        <select id="plant-type">
+                            <option value="indoor" data-i18n="addPlant.typeIndoor">Indoor Plant</option>
+                            <option value="outdoor" data-i18n="addPlant.typeOutdoor">Outdoor Plant</option>
+                            <option value="succulent" data-i18n="addPlant.typeSucculent">Succulent</option>
+                            <option value="flower" data-i18n="addPlant.typeFlower">Flowering Plant</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plant-image" data-i18n="addPlant.image">Plant Image URL</label>
+                        <input type="url" id="plant-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="watering-frequency" data-i18n="addPlant.wateringFreq">Watering Frequency (days)</label>
+                            <input type="number" id="watering-frequency" min="1" value="7" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fertilizing-frequency" data-i18n="addPlant.fertilizingFreq">Fertilizing Frequency (days)</label>
+                            <input type="number" id="fertilizing-frequency" min="1" value="30">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="last-watered" data-i18n="addPlant.lastWatered">Last Watered</label>
+                        <input type="date" id="last-watered" value="">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" data-i18n="addPlant.submit">Add Plant</button>
+                </form>
+            </section>
+
+            <div id="plant-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div id="modal-plant-details">
+                        </div>
+                    <div class="modal-actions">
+                        <button id="water-plant-btn" class="btn-action" data-i18n="plantDetail.water">Water Plant</button>
+                        <button id="edit-plant-btn" class="btn-secondary" data-i18n="plantDetail.edit">Edit</button>
+                        <button id="delete-plant-btn" class="btn-danger" data-i18n="plantDetail.delete">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <section id="reminders" class="section">
+                <h2 data-i18n="reminders.title">Reminder Settings</h2>
+                <div class="reminder-settings">
+                    <div class="form-group">
+                        <label data-i18n="reminders.notificationType">Notification Type</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="notify-push" checked>
+                                <span data-i18n="reminders.pushNotifications">Push Notifications</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" id="notify-email">
+                                <span data-i18n="reminders.email">Email</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" id="notify-list" checked>
+                                <span data-i18n="reminders.listIndicator">List Indicator</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reminder-time" data-i18n="reminders.dailyReminder">Daily Reminder Time</label>
+                        <input type="time" id="reminder-time" value="09:00">
+                    </div>
+                    
+                    <button id="save-reminders" class="btn-primary" data-i18n="reminders.save">Save Settings</button>
+                </div>
+                
+                <div class="upcoming-reminders">
+                    <h3 data-i18n="reminders.upcoming">Upcoming Reminders</h3>
+                    <div id="reminders-list" class="task-list">
+                        </div>
+                </div>
+            </section>
+
+            <section id="settings" class="section">
+                <h2 data-i18n="settings.title">Settings</h2>
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3 data-i18n="settings.dataManagement">Data Management</h3>
+                        <button id="export-data" class="btn-secondary" data-i18n="settings.export">Export Data</button>
+                        <button id="import-data" class="btn-secondary" data-i18n="settings.import">Import Data</button>
+                        <button id="clear-data" class="btn-danger" data-i18n="settings.clear">Clear All Data</button>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3 data-i18n="settings.display">Display</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="dark-mode">
+                                <span data-i18n="settings.darkMode">Dark Mode</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="date-format" data-i18n="settings.dateFormat">Date Format</label>
+                            <select id="date-format">
+                                <option value="en-US">MM/DD/YYYY</option>
+                                <option value="hu-HU">YYYY.MM.DD</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="notification" class="notification">
+        <span id="notification-message"></span>
+    </div>
+
+    <script src="/Plant Care/index.js"></script>
+</body>
+</html>
